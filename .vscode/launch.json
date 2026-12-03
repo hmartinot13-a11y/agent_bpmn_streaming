@@ -1,0 +1,65 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "0. Frontend (msedge)",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://127.0.0.1:3000",
+      "webRoot": "${workspaceFolder}/frontend-web/src",
+      "sourceMaps": true
+    },
+    {
+      "name": "1. API Gateway",
+      "type": "debugpy",
+      "request": "attach",
+      "connect": {
+        "host": "127.0.0.1",
+        "port": 5679 ???
+      },
+      "pathMappings": [
+        {
+          "localRoot": "${workspaceFolder}/services/api-gateway",
+          "remoteRoot": "/app"
+        }
+      ],
+      "justMyCode": false
+    },
+    {
+      "name": "2. Docker: MCP BPMN",
+      "type": "debugpy",
+      "request": "attach",
+      "connect": {
+        "host": "127.0.0.1",
+        "port": 5680
+      },
+      "pathMappings": [
+        {
+          "localRoot": "${workspaceFolder}/services/mcp-bpmn-server",
+          "remoteRoot": "/app"
+        }
+      ],
+      "justMyCode": false
+    },
+    /*{
+      "name": "3. Docker: n8n Node Inspector",
+      "type": "node",
+      "request": "attach",
+      "address": "127.0.0.1",
+      "port": 9229,
+      "restart": true,
+      "localRoot": "${workspaceFolder}",
+      "remoteRoot": "/home/node"
+    },*/
+  ],
+  "compounds": [
+    {
+      "name": "4. Docker: Full Debugging",
+      "configurations": [
+        "0. Frontend (msedge)",
+        "2. Docker: MCP BPMN",
+      ],
+      "stopAll": true
+    }
+  ]
+}

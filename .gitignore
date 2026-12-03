@@ -1,0 +1,21 @@
+# A ne pas include dans GitHub
+# Secrets et variables d'environnement
+.env
+.env.*
+!.env.example
+
+# Environnements virtuels Python et cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Dépendances Node.js (React) et build
+node_modules/
+frontend/dist/
+frontend/build/
+
+# Données persistantes locales et logs
+docs/
+*.log
+.DS_Store

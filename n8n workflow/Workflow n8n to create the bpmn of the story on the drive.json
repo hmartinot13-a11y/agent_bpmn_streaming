@@ -1,0 +1,119 @@
+{
+  "name": "STORY InProgress to Done",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "jira-in-progress",
+        "authentication": "headerAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "65c70a32-04bd-45b2-a906-6320653f4f58",
+      "name": "Webhook",
+      "webhookId": "86894928-f090-49cb-b7e4-777738d263d6",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "K3JMXV2SOYXw47ZN",
+          "name": "Header Auth account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://backend:8000/api/v1/integrations/jira/from-ticket",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"issue_key\": {{ JSON.stringify($json.body.issue_key) }},\n  \"jira_project_key\": {{ JSON.stringify($json.body.jira_project_key || ($json.body.issue_key ? $json.body.issue_key.split('-')[0] : \"SCRUM\")) }},\n  \"summary\": {{ JSON.stringify($json.body.summary) }},\n  \"description\": {{ JSON.stringify($json.body.description || \"\") }},\n  \"status\": {{ JSON.stringify($json.body.status || \"In Progress\") }}\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "873b0a76-24b5-47b7-9e9f-a7a176d5e03f",
+      "name": "HTTP Request",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "K3JMXV2SOYXw47ZN",
+          "name": "Header Auth account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://hmartinot13.atlassian.net/rest/api/2/issue/{{ $json.issue_key }}/comment",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "jiraSoftwareCloudApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"body\": \"Diagramme BPMN 2.0 généré et validé automatiquement pour le ticket {{ $json.issue_key }} (statut : {{ $json.status }}).\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "1788ee7c-84ba-4718-9f46-a5e7ba9dc9b6",
+      "name": "HTTP Request1",
+      "credentials": {
+        "jiraSoftwareCloudApi": {
+          "id": "G4IVKFaXaU3BnwLR",
+          "name": "Jira SW Cloud account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "81f4f0ba-cc3f-4d7a-b22e-936316514a5a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "08e47217c10d6e9539e9dc5b5e384b09625683bf3ff91cb4f9eb7e7883cd489c"
+  },
+  "nodeGroups": [],
+  "id": "PoatzZn32ZtFOZzu",
+  "tags": []
+}

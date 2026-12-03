@@ -1,0 +1,148 @@
+services:
+  #  db:
+  #  image: pgvector/pgvector:pg16
+  #  environment:
+  #    POSTGRES_USER: ${DB_USER}
+  #    POSTGRES_PASSWORD: ${DB_PASSWORD}
+  #    POSTGRES_DB: bpmn_saas
+  #  volumes:
+  #    - pgdata:/var/lib/postgresql/data
+  #  ports:
+  #    - "5432:5432"
+  
+  # cloudflared:
+  #  image: cloudflare/cloudflared:latest
+  #  container_name: bpmn_tunnel
+  #  restart: unless-stopped
+  #  command: tunnel --no-autoupdate --protocol http2 --url http://n8n:5678
+  #  depends_on:
+  #    - n8n
+
+  # n8n:
+  #  image: n8nio/n8n:latest
+  #  environment:
+  #    - N8N_HOST=localhost
+  #    - WEBHOOK_URL=http://localhost:5678/
+  #  ports:
+  #    - "5678:5678"
+  #  volumes:
+  #    - n8n_data:/home/node/.n8n
+  #  depends_on:
+  #    - db
+ 
+  kafka:
+    image: apache/kafka-native:3.8.0
+    container_name: agent-kafka
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+      
+  kafka-ui:
+    image: redpandadata/console:latest
+    container_name: agent-kafka-ui
+    ports:
+      - "8085:8080"
+    environment:
+      KAFKA_BROKERS: kafka:9092
+    depends_on:
+      kafka:
+        condition: service_started
+
+  flink-jobmanager:
+    image: flink:1.19-java17
+    container_name: agent-flink-jm
+    ports:
+      - "8082:8081"
+    command: jobmanager
+    volumes:
+      - ./services/flink-job:/opt/flink/usrlib
+    environment:
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: flink-jobmanager
+        jobmanager.memory.process.size: 1024m
+
+  flink-taskmanager:
+    image: flink:1.19-java17
+    container_name: agent-flink-tm
+    depends_on:
+      - flink-jobmanager
+    command: taskmanager
+    volumes:
+      - ./services/flink-job:/opt/flink/usrlib
+    environment:
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: flink-jobmanager
+        taskmanager.numberOfTaskSlots: 2
+        taskmanager.memory.process.size: 1536m
+
+  api-gateway:
+    build:
+      context: ./services
+      dockerfile: api-gateway/Dockerfile
+    container_name: agent-api-gateway
+    ports:
+      - "8000:8000"
+    env_file: .env
+    depends_on:
+      kafka:
+        condition: service_started
+
+  svc-bpmn-architect:
+    build:
+      context: ./services
+      dockerfile: svc-bpmn-architect/Dockerfile
+    container_name: agent-svc-bpmn
+    env_file: .env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      kafka:
+        condition: service_started
+      mcp-bpmn:
+        condition: service_started
+
+  svc-gherkin-jira:
+    build:
+      context: ./services
+      dockerfile: svc-gherkin-jira/Dockerfile
+    container_name: agent-svc-gherkin
+    env_file: .env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      kafka:
+        condition: service_started
+
+  mcp-bpmn:
+    build: ./services/mcp-bpmn-server
+    container_name: agent-mcp-bpmn
+    ports:
+      - "8001:8001" # Exposé en HTTP/SSE pour FastAPI, workers et n8n
+    env_file:
+      - .env
+    restart: unless-stopped
+
+  frontend-web:
+    build:
+      context: ./frontend-web
+      dockerfile: Dockerfile
+    container_name: agent-frontend-web
+    ports:
+      - "3000:3000"   # ou "3000:80" si ton Dockerfile sert le build via Nginx
+    environment:
+      - VITE_API_BASE_URL=http://localhost:8000
+    depends_on:
+      - api-gateway
+
+#volumes:
+#  pgdata: ???
+#  n8n_data:

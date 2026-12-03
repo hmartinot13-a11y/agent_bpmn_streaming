@@ -1,0 +1,8 @@
+{
+  "name": "bpmn-auto-layout-worker",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "bpmn-auto-layout": "^1.1.0"
+  }
+}
