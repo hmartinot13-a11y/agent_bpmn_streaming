@@ -5,7 +5,11 @@
       "name": "0. Frontend (msedge)",
       "type": "msedge",
       "request": "launch",
-      "url": "http://127.0.0.1:3000",
+      "connect": {
+        "host": "localhost",
+        "port": 5678    
+      },
+      "url": "http://localhost:3000",
       "webRoot": "${workspaceFolder}/frontend-web/src",
       "sourceMaps": true
     },
@@ -15,7 +19,7 @@
       "request": "attach",
       "connect": {
         "host": "127.0.0.1",
-        "port": 5679 ???
+        "port": 5679
       },
       "pathMappings": [
         {
@@ -26,7 +30,7 @@
       "justMyCode": false
     },
     {
-      "name": "2. Docker: MCP BPMN",
+      "name": "2. Docker: BPMN Architect Worker",
       "type": "debugpy",
       "request": "attach",
       "connect": {
@@ -35,7 +39,7 @@
       },
       "pathMappings": [
         {
-          "localRoot": "${workspaceFolder}/services/mcp-bpmn-server",
+          "localRoot": "${workspaceFolder}/services/svc-bpmn-architect",
           "remoteRoot": "/app"
         }
       ],
@@ -54,10 +58,11 @@
   ],
   "compounds": [
     {
-      "name": "4. Docker: Full Debugging",
+      "name": "3. Docker: Full Debugging",
       "configurations": [
         "0. Frontend (msedge)",
-        "2. Docker: MCP BPMN",
+        "1. API Gateway",
+        "2. Docker: BPMN Architect Worker",
       ],
       "stopAll": true
     }

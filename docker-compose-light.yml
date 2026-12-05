@@ -45,6 +45,12 @@ services:
       KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/9092'"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
       
   kafka-ui:
     image: redpandadata/console:latest
@@ -55,7 +61,7 @@ services:
       KAFKA_BROKERS: kafka:9092
     depends_on:
       kafka:
-        condition: service_started
+        condition: service_healthy
 
   flink-jobmanager:
     image: flink:1.19-java17
@@ -94,7 +100,7 @@ services:
     env_file: .env
     depends_on:
       kafka:
-        condition: service_started
+        condition: service_healthy
 
   svc-bpmn-architect:
     build:
@@ -106,9 +112,9 @@ services:
       - "host.docker.internal:host-gateway"
     depends_on:
       kafka:
-        condition: service_started
-      mcp-bpmn:
-        condition: service_started
+        condition: service_healthy
+#      mcp-bpmn:
+#        condition: service_started
 
   svc-gherkin-jira:
     build:
@@ -120,16 +126,16 @@ services:
       - "host.docker.internal:host-gateway"
     depends_on:
       kafka:
-        condition: service_started
+        condition: service_healthy
 
-  mcp-bpmn:
-    build: ./services/mcp-bpmn-server
-    container_name: agent-mcp-bpmn
-    ports:
-      - "8001:8001" # Exposé en HTTP/SSE pour FastAPI, workers et n8n
-    env_file:
-      - .env
-    restart: unless-stopped
+  # mcp-bpmn:
+  #  build: ./services/mcp-bpmn-server
+  #  container_name: agent-mcp-bpmn
+  #  ports:
+  #    - "8001:8001" # Exposé en HTTP/SSE pour FastAPI, workers et n8n
+  #  env_file:
+  #    - .env
+  #  restart: unless-stopped
 
   frontend-web:
     build:

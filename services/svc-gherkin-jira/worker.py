@@ -1,3 +1,4 @@
+# import debugpy; debugpy.breakpoint()
 import asyncio
 import json
 import os
@@ -76,4 +77,6 @@ async def consume():
 
 
 if __name__ == "__main__":
+    # import debugpy
+    # debugpy.breakpoint()
     asyncio.run(consume())

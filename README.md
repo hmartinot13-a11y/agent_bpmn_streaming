@@ -11,6 +11,55 @@ curl -X POST http://localhost:8000/api/v2/processes \
   -H "Content-Type: application/json" \
   -d '{"prompt": "Processus de validation de crédit immobilier"}'
 
+# create virtual env to install lib
+python -m venv .venv
+# to activate .venv
+source .venv/Scripts/activate
+# install lib
+python.exe -m pip install --upgrade pip
+python -m pip install pymongo
+python -m pip show pymongo
+# to disable .venv
+deactivate
+docker compose -f docker-compose-light.yml -f docker-compose-debug.yml up -d --build
+
+    import debugpy
+    debugpy.breakpoint()
+
+    __init__.py
+  docker exec -it agent_bpmn_streaming/agent-api_gateway bash
+  find /app -type d
+ 
+ dockerfile
+ COPY common/db.py ./common
+docker ps
+docker stop agent-frontend-web      
+docker build -t agent-frontend-web .
+
+# Create the Mango DB
+# export MONGO_URI="mongodb+srv://hmartinot13_db_user:jikOJEluXonMjoKH@agent-bpmn-rt.oeyvai2.mongodb.net/?retryWrites=true&w=majority"
+export MONGO_URI="mongodb+srv://hmartinot13_db_user:jikOJEluXonMjoKH@agent-bpmn-streaming.yffpy8w.mongodb.net/?retryWrites=true&w=majority"
+export MONGO_DB=agent_bpmn_streaming
+python init_mongo_db.py
+
+# Si vous lancez 
+python -m compile
+all backend-api, pytest, uvicorn ou tout autre script Python en dehors des conteneurs Docker, vous devez activer .venv au préalable afin d'utiliser les bibliothèques installées dans votre projet (fastapi, mcp, openai, etc.) plutôt que le Python global de Windows.
+# Pour compiler les containers dockers
+## Pour compiler TOUS les conteneurs dans docker
+docker compose up -d --build
+## Pour compiler UNIQUEMENT le font-end
+docker compose up -d --build frontend
+## Pour compiler UNIQUEMENT le back-end
+docker compose up -d --build backend
+## Pour compiler UNIQUEMENT le mcp-bpmn
+docker compose up -d --build mcp-bpmn
+## Pour compiler UNIQUEMENT le gestionnaire de work-flow
+docker compose up -d --build n8n
+## Autre solution non recommandé pour compiler le frontend séparément dans docker
+cd frontend-web | npm install | npm run build
+
+
 
 # Observer le temps réel :
 
@@ -23,4 +72,20 @@ curl -X POST http://localhost:8000/api/v2/processes \
 
 
 docker logs agent-mcp-bpmn
+
+docker exec agent-svc-bpmn-architect curl -I http://mcp-bpmn:8001/sse
+
+
+git config user.name "hmartinot13-a11y"
+git config user.email "h.martinot13@gmail.com"
+
+git init -b main
+git status
+git add .
+git commit -m "Initial commit: agent_bpmn_streaming"
+
+git remote add origin https://github.com/hmartinot13-a11y/agent_bpmn_streaming.git
+git pull origin main --allow-unrelated-histories
+git push -u origin main
+
 

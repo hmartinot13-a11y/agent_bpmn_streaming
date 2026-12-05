@@ -5,20 +5,18 @@ services:
   #  environment:
   #    - NODE_OPTIONS=--inspect=0.0.0.0:9229
 
-  mcp-bpmn:
-    build:
-      context: ./services/mcp-bpmn-server
-      args:
-        INSTALL_DEBUG: "true"
-    ports:
-      - "5680:5680"
-    command: python -Xfrozen_modules=off -m debugpy --listen 0.0.0.0:5680 server.py
-    volumes:
-      - ./services/mcp-bpmn-server:/app
+  # mcp-bpmn:
+  #  build:
+  #  ports:
+  #    - "5680:5680"
+  #  command: python -Xfrozen_modules=off -m debugpy --listen 0.0.0.0:5680 server.py
+  #  volumes:
+  #    - ./services/mcp-bpmn-server:/app
 
   api-gateway:
     build:
-      context: ./services/api-gateway
+      context: ./services
+#      context: ./services/api-gateway
       args:
         INSTALL_DEBUG: "true"
     ports:
