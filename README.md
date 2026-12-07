@@ -22,6 +22,19 @@ python -m pip show pymongo
 # to disable .venv
 deactivate
 docker compose -f docker-compose-light.yml -f docker-compose-debug.yml up -d --build
+docker compose -f docker-compose-light.yml build --no-cache svc-bpmn-architect
+
+# MongoDB
+https://cloud.mongodb.com/v2/6b12f78bd6375226762cd566#/explorer/6b13174e4229d140c6132c5d/agent_bpmn_streaming/processes/find
+# Apache
+http://localhost:8082/#/job/running
+# Kafka topics - Redpanda streaming
+http://localhost:8085/overview
+# front-end
+localhost:3000
+
+
+
 
     import debugpy
     debugpy.breakpoint()
@@ -30,15 +43,25 @@ docker compose -f docker-compose-light.yml -f docker-compose-debug.yml up -d --b
   docker exec -it agent_bpmn_streaming/agent-api_gateway bash
   find /app -type d
  
- dockerfile
- COPY common/db.py ./common
+ dockerfile (ORIGINAL)
+ COPY common ./common
+
 docker ps
 docker stop agent-frontend-web      
 docker build -t agent-frontend-web .
 
+
+SYSTEM_PROMPT = """Tu es un expert en modélisation BPMN 2.0.
+À partir du besoin métier fourni, génère UNIQUEMENT un document XML BPMN 2.0 valide et complet.
+Contraintes strictes :
+- Retourne uniquement du XML pur (pas de balises ```xml, pas de texte avant ou après).
+- Inclus un élément racine <bpmn:definitions> (avec namespaces bpmn, bpmndi, dc, di), un <bpmn:process> avec startEvent, tâches/passerelles/sequenceFlow cohérents, et un <bpmndi:BPMNDiagram> avec <bpmndi:BPMNPlane>, <bpmndi:BPMNShape> et <bpmndi:BPMNEdge> pour que le diagramme soit visible dans bpmn-js.
+- Vérifie que tous les identifiants (id, sourceRef, targetRef, bpmnElement) sont uniques et cohérents."""
+
+
+
+
 # Create the Mango DB
-# export MONGO_URI="mongodb+srv://hmartinot13_db_user:jikOJEluXonMjoKH@agent-bpmn-rt.oeyvai2.mongodb.net/?retryWrites=true&w=majority"
-export MONGO_URI="mongodb+srv://hmartinot13_db_user:jikOJEluXonMjoKH@agent-bpmn-streaming.yffpy8w.mongodb.net/?retryWrites=true&w=majority"
 export MONGO_DB=agent_bpmn_streaming
 python init_mongo_db.py
 
