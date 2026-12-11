@@ -1,0 +1,117 @@
+{
+  "name": "CREATE_STORIES",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "bpmn-to-jira",
+        "authentication": "headerAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        -16,
+        0
+      ],
+      "id": "c183c1f1-b287-40f9-bc88-60b663ed514b",
+      "name": "BPMN-TO-JIRA",
+      "webhookId": "2221d79e-93b1-49f1-a18a-888b8d2fd596",
+      "alwaysOutputData": false,
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "9FTqypDEZTydKYvH",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "body.stories",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "d6ea31da-13bb-4162-a4ad-80f4be05d399",
+      "name": "Split Out",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "project": {
+          "__rl": true,
+          "value": "10034",
+          "mode": "list",
+          "cachedResultName": "Espace Produits (STD)"
+        },
+        "issueType": {
+          "__rl": true,
+          "value": "10004",
+          "mode": "list",
+          "cachedResultName": "Task"
+        },
+        "summary": "=={{ $json.summary }}",
+        "additionalFields": {
+          "description": "=={{ $json.description_gherkin }}\n\n---\n*Task ID:* {{ $json.task_id }} | *Actor / Lane:* {{ $json.actor_lane }}"
+        }
+      },
+      "type": "n8n-nodes-base.jira",
+      "typeVersion": 1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "98424e85-18f0-4b67-8997-242b06b940b1",
+      "name": "Create an issue",
+      "alwaysOutputData": true,
+      "credentials": {
+        "jiraSoftwareCloudApi": {
+          "id": "ek8IIDcNMfZPlkA1",
+          "name": "Jira SW Cloud account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "BPMN-TO-JIRA": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Create an issue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "250c9c5b-a148-493c-b6ff-bfa649f9b0e0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "844db810259f531767072285cd867c64cf83f93a3c8214c7e206dd040ef5bba4"
+  },
+  "nodeGroups": [],
+  "id": "cNrm1r1FoLYWZ87V",
+  "tags": []
+}

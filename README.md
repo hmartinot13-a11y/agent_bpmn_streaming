@@ -112,3 +112,12 @@ git pull origin main --allow-unrelated-histories
 git push -u origin main
 
 
+# Pour faire fonctionner le projet (étapes à respecter)
+Se connecter sur mangoDB avec mon compte h.martinot13@gmail.com
+optenir une IP
+stopper tous les containers dockers
+recompiler le projet de 0
+executer en mode debug. 
+Optenir un diagramme bpmn -> generation de stories automatique sur base du bpmn
+Lancer l'envoie des stories vers JIRA en utilisant le n8n
+

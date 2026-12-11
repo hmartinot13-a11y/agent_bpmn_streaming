@@ -50,13 +50,13 @@
         },
         "issueType": {
           "__rl": true,
-          "value": "10004",
+          "value": "10005",
           "mode": "list",
-          "cachedResultName": "Task"
+          "cachedResultName": "Story"
         },
-        "summary": "=={{ $json.summary }}",
+        "summary": "{{ $json.story_id }} — {{ $json.title }}",
         "additionalFields": {
-          "description": "=={{ $json.description_gherkin }}\n\n---\n*Task ID:* {{ $json.task_id }} | *Actor / Lane:* {{ $json.actor_lane }}"
+          "description": "={{ $json.gherkin }}\n\n---\n* **Story ID :** {{ $json.story_id }}\n* **Diagramme :** {{ $json.diagram_id }}\n* **Élément BPMN :** {{ $json.bpmn_element_id }} (`{{ $json.bpmn_element_type }}`)\n* **Drift :** {{ $json.drift_reason }}"
         }
       },
       "type": "n8n-nodes-base.jira",
@@ -106,7 +106,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "250c9c5b-a148-493c-b6ff-bfa649f9b0e0",
+  "versionId": "1ba4d00e-ea74-4419-ab32-86e2e075bd73",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "844db810259f531767072285cd867c64cf83f93a3c8214c7e206dd040ef5bba4"
