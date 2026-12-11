@@ -1,8 +1,7 @@
 import os
 from motor.motor_asyncio import AsyncIOMotorClient
-
+        
 MONGO_URI = os.getenv("MONGO_URI")
-# MONGO_DB = os.getenv("MONGO_DB", "agent_bpmn_rt")
 MONGO_DB = os.getenv("MONGO_DB", "agent_bpmn_streaming")
 
 client = AsyncIOMotorClient(MONGO_URI)

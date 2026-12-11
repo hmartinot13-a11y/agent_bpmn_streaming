@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import BpmnModeler from 'bpmn-js/lib/Modeler';
+//import { createContext, useContext, useStateContext } from "react";
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
 
@@ -23,7 +24,7 @@ export default function App() {
   const [knowledgeContent, setKnowledgeContent] = useState('');
   const [knowledgeLoading, setKnowledgeLoading] = useState(false);
   const [knowledgeFeedback, setKnowledgeFeedback] = useState({ type: '', text: '' })
-  // FIN Ajout Herve
+  const [processId, setProcessId] = useState(null);
 
   // Initialisation du canvas bpmn-js
   useEffect(() => {
@@ -87,10 +88,10 @@ export default function App() {
       if (!response.ok) {
         throw new Error(initData.detail || 'Erreur lors de l\'initialisation du processus');
       }
-
-      const { process_id } = initData;
-
       // 3. Ouverture du flux temps réel (Server-Sent Events) lié aux Change Streams Atlas
+      const { process_id } = initData;
+      // Sauvegarde le process_id dans l'état React
+      setProcessId(initData.process_id);
       const es = new EventSource(`${API_BASE}/api/v2/processes/${process_id}/stream`);
       eventSourceRef.current = es;
 
@@ -108,10 +109,10 @@ export default function App() {
             setLoading(false);
           }
 
-          // Étape B : Quelques secondes plus tard, svc-gherkin-jira pousse les User Stories
+          // Étape B : Quelques secondes plus tard, svc-gherkin-jira crée les User Stories
           if (data.user_stories && data.user_stories.length > 0) {
             // Adapte le nom du setter selon ton state existant (ex: setUserStories ou setStories)
-            setUserStories(data.user_stories);
+            //setUserStories(data.user_stories);
           }
 
           // Étape C : Fin du pipeline ou gestion d'erreur serveur
@@ -146,43 +147,6 @@ export default function App() {
     }
   };
   
-  /*const handleGenerate = async (e) => {
-    e.preventDefault();
-    if (!prompt.trim()) return;
-
-    setLoading(true);
-    setError('');
-
-    try {
-      // Si mode itération actif, on récupère l'éventuelle retouche manuelle faite sur le canvas
-      let xmlToSend = null;
-      if (iterateMode && modelerRef.current && currentXml) {
-        const { xml } = await modelerRef.current.saveXML({ format: true });
-        xmlToSend = xml;
-      }
-
-      const response = await fetch(`${API_BASE}/api/v1/generate-bpmn`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          prompt,
-          current_xml: xmlToSend,
-        }),
-      });
-
-      const data = await response.json();
-      if (!response.ok) {
-        throw new Error(data.detail || 'Erreur lors de la génération BPMN');
-      }
-
-      await renderDiagram(data.bpmn_xml);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  };*/
-
   const downloadFile = (content, filename, mimeType) => {
     const blob = new Blob([content], { type: mimeType });
     const url = URL.createObjectURL(blob);
@@ -265,27 +229,13 @@ export default function App() {
     setLoading(true);
     setError('');
     try {
-      const response = await fetch("http://localhost:8000/api/v1/integrations/jira/extract-stories", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          process_name: (prompt || "Processus Métier BPMN").slice(0, 80),
-          bpmn_xml: currentXml,
-          jira_project_key: "BPMN",
-          push_to_n8n: true, // Passez à true dès que le webhook n8n est actif
-        }),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.detail || `Erreur HTTP ${response.status}`);
+      if (!processId) {
+        throw new Error("processId est null ou indéfini. Assurez-vous que le diagramme a été généré et que le flux SSE est actif.");
       }
-
-      alert(
-        `${data.stories_count} User Stories Gherkin générées` +
-        (data.n8n_dispatched ? " et envoyées à Jira via n8n." : " (prêtes pour n8n).")
-      );
+      const stories = await fetch(`${API_BASE}/api/v2/processes/${processId}/stories`, {
+        method: 'GET',
+        headers: { 'Content-Type': 'application/json' },
+      });
     } catch (err) {
       console.error("Erreur sync Jira :", err);
       setError(`Erreur sync Jira : ${err.message}`);

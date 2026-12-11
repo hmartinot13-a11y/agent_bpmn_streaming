@@ -163,6 +163,6 @@ if __name__ == "__main__":
     # Permet de lancer le serveur en 'stdio' (pour tests CLI directs)
     # ou en 'sse' (pour le conteneur Docker connecté à FastAPI / n8n)
     transport = os.getenv("MCP_TRANSPORT", "sse")
-    import debugpy
-    debugpy.breakpoint()
+    # import debugpy
+    # debugpy.breakpoint()
     mcp.run(transport=transport)

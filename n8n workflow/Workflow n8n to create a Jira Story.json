@@ -11,17 +11,17 @@
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.2,
       "position": [
-        0,
+        -16,
         0
       ],
-      "id": "2c895b04-c01a-4f5e-954d-4ea9b67981f9",
+      "id": "c183c1f1-b287-40f9-bc88-60b663ed514b",
       "name": "BPMN-TO-JIRA",
       "webhookId": "2221d79e-93b1-49f1-a18a-888b8d2fd596",
       "alwaysOutputData": false,
       "credentials": {
         "httpHeaderAuth": {
-          "id": "K3JMXV2SOYXw47ZN",
-          "name": "Header Auth account 2"
+          "id": "9FTqypDEZTydKYvH",
+          "name": "Header Auth account"
         }
       }
     },
@@ -36,7 +36,7 @@
         224,
         0
       ],
-      "id": "af608860-dac7-40bb-a0a5-edc760f2024e",
+      "id": "d6ea31da-13bb-4162-a4ad-80f4be05d399",
       "name": "Split Out",
       "alwaysOutputData": true
     },
@@ -44,9 +44,9 @@
       "parameters": {
         "project": {
           "__rl": true,
-          "value": "10000",
+          "value": "10034",
           "mode": "list",
-          "cachedResultName": "Espace Produits"
+          "cachedResultName": "Espace Produits (STD)"
         },
         "issueType": {
           "__rl": true,
@@ -65,12 +65,12 @@
         448,
         0
       ],
-      "id": "023cb2f2-f07f-4c62-b74c-f825cd239740",
+      "id": "98424e85-18f0-4b67-8997-242b06b940b1",
       "name": "Create an issue",
       "alwaysOutputData": true,
       "credentials": {
         "jiraSoftwareCloudApi": {
-          "id": "G4IVKFaXaU3BnwLR",
+          "id": "ek8IIDcNMfZPlkA1",
           "name": "Jira SW Cloud account"
         }
       }
@@ -104,14 +104,14 @@
   "active": true,
   "settings": {
     "executionOrder": "v1",
-    "binaryMode": "separate",
-    "availableInMCP": true
+    "binaryMode": "separate"
   },
-  "versionId": "8ebfe9cd-a183-448e-bc72-74b898b5ca2b",
+  "versionId": "250c9c5b-a148-493c-b6ff-bfa649f9b0e0",
   "meta": {
-    "instanceId": "08e47217c10d6e9539e9dc5b5e384b09625683bf3ff91cb4f9eb7e7883cd489c"
+    "templateCredsSetupCompleted": true,
+    "instanceId": "844db810259f531767072285cd867c64cf83f93a3c8214c7e206dd040ef5bba4"
   },
   "nodeGroups": [],
-  "id": "KmsoTwB936g0Zqp2",
+  "id": "cNrm1r1FoLYWZ87V",
   "tags": []
 }

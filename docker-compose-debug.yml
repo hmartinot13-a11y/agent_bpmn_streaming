@@ -13,6 +13,22 @@ services:
   #  volumes:
   #    - ./services/mcp-bpmn-server:/app
 
+  svc-bpmn-architect:
+    build:
+    ports:
+      - "5682:5682"
+    command: python -Xfrozen_modules=off -m debugpy --listen 0.0.0.0:5682 worker.py
+    volumes:
+      - ./services/svc-bpmn-architect:/app
+
+  svc-gherkin-jira:
+    build:
+    ports:
+      - "5882:5882"
+    command: python -Xfrozen_modules=off -m debugpy --listen 0.0.0.0:5882 worker.py
+    volumes:
+      - ./services/svc-gherkin-jira:/app
+
   api-gateway:
     build:
       context: ./services

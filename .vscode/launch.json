@@ -35,7 +35,7 @@
       "request": "attach",
       "connect": {
         "host": "127.0.0.1",
-        "port": 5680
+        "port": 5682
       },
       "pathMappings": [
         {
@@ -45,6 +45,38 @@
       ],
       "justMyCode": false
     },
+    {
+      "name": "3. Docker: Gherkin-jira Worker",
+      "type": "debugpy",
+      "request": "attach",
+      "connect": {
+        "host": "127.0.0.1",
+        "port": 5882
+      },
+      "pathMappings": [
+        {
+          "localRoot": "${workspaceFolder}/services/svc-gherkin-jira",
+          "remoteRoot": "/app"
+        }
+      ],
+      "justMyCode": false
+    },
+    /*{
+      "name": "3. Docker: Flink-Job",
+      "type": "debugpy",
+      "request": "attach",
+      "connect": {
+        "host": "127.0.0.1",
+        "port": 5692
+      },
+      "pathMappings": [
+        {
+          "localRoot": "${workspaceFolder}/services/flink-job",
+          "remoteRoot": "/app"
+        }
+      ],
+      "justMyCode": false
+    },*/
     /*{
       "name": "3. Docker: n8n Node Inspector",
       "type": "node",
@@ -58,11 +90,12 @@
   ],
   "compounds": [
     {
-      "name": "3. Docker: Full Debugging",
+      "name": "4. Docker: Full Debugging",
       "configurations": [
         "0. Frontend (msedge)",
         "1. API Gateway",
         "2. Docker: BPMN Architect Worker",
+        "3. Docker: Gherkin-jira Worker"
       ],
       "stopAll": true
     }
